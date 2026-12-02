@@ -1,8 +1,5 @@
 # Website Fingerprinting on Tor Traffic — Team A+tention
 
-Course project (Machine Learning, Fall 2026). From encrypted Tor traffic we can still see the
-**direction and timing** of each packet. We use this to guess which website a user visited.
-
 - **Closed-world:** the user visits only one of 95 monitored sites → 95-class classification
 - **Open-world (multi-class):** the user may also visit unknown sites → 96 classes (95 monitored + 1 "unmonitored")
 
