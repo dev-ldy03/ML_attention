@@ -1,7 +1,7 @@
 """팀 기준 통일안(2026-11-24) 형식의 결과표.
 
 - 평가: nested CV (run_final.py)의 outer-fold test 예측 사용
-- F1 / Precision: macro (open = 96개 클래스: monitored 95 + unmonitored 1)
+- F1 / Precision: macro (closed = 95개 클래스, open = 96개 클래스: monitored 95 + unmonitored 1)
 - TPR: monitored trace를 정확한 사이트로 맞힌 비율 / FPR: unmonitored를 monitored로 판정한 비율
 - 판정: argmax (기본 판정)
 - 표준편차: 표본 표준편차 (ddof=1), 5개 fold 기준
@@ -33,11 +33,12 @@ def row(model, feat, cut, path):
     pc = cc[z["closed"].argmax(1)]
     co = z["open_classes"]
     po = co[z["open"].argmax(1)]
-    m = {k: [] for k in ("cacc", "cf1", "oacc", "of1", "prec", "tpr", "fpr")}
+    m = {k: [] for k in ("cacc", "cf1", "cprec", "oacc", "of1", "prec", "tpr", "fpr")}
     for k in np.unique(fold):
         c, o = fc == k, fold == k
         m["cacc"].append(accuracy_score(yc[c], pc[c]))
         m["cf1"].append(f1_score(yc[c], pc[c], labels=cc, average="macro", zero_division=0))
+        m["cprec"].append(precision_score(yc[c], pc[c], labels=cc, average="macro", zero_division=0))
         y, p = site[o], po[o]
         m["oacc"].append(accuracy_score(y, p))
         m["of1"].append(f1_score(y, p, labels=co, average="macro", zero_division=0))
@@ -45,12 +46,12 @@ def row(model, feat, cut, path):
         ym = y != UNMON
         m["tpr"].append(np.mean(p[ym] == y[ym]))
         m["fpr"].append(np.mean(p[~ym] != UNMON))
-    return [model, feat, ms(m["cacc"]), ms(m["cf1"]), str(cut), ms(m["oacc"]), ms(m["of1"]),
+    return [model, feat, ms(m["cacc"]), ms(m["cf1"]), ms(m["cprec"]), str(cut), ms(m["oacc"]), ms(m["of1"]),
             ms(m["prec"]), ms(m["tpr"]), ms(m["fpr"])]
 
 
 def main():
-    head = ["모델", "Feature", "Closed Acc", "Closed Macro-F1", "Open CUT", "Open Acc", "Open F1",
+    head = ["모델", "Feature", "Closed Acc", "Closed Macro-F1", "Closed Precision", "Open CUT", "Open Acc", "Open F1",
             "Precision", "TPR", "FPR"]
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for r in RUNS:
