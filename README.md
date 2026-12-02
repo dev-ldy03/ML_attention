@@ -222,5 +222,4 @@ URL-level folds; inside each outer fold, the next fold is the validation set for
 - **Unseen subpages are the main bottleneck.** With the same Random Forest and features, a random trace-level
   split gives 94.4% closed-world accuracy, but the URL-level split gives 79.1% (`results/split_compare.json`). About 8% of URLs get 0% accuracy
   because they look unlike the other subpages of their site.
-- Feature-group selection (Exp 1) used the same 5 folds as scoring, so it is outside the nested loop.
 - Timing features may still carry a small part of the monitored/unmonitored collection difference.
