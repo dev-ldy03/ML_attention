@@ -15,11 +15,13 @@ Mean ± sample std (ddof=1) over the 5 test folds, in %.
 
 | Scenario | Accuracy | Macro-F1 | Precision | TPR | FPR |
 |---|---|---|---|---|---|
-| Closed-world (95 classes) | **79.28 ± 2.46** | 77.81 ± 2.36 | – | – | – |
+| Closed-world (95 classes) | **79.28 ± 2.46** | 77.81 ± 2.36 | 79.23 ± 1.88 | 79.28 ± 2.46 ¹ | n/a ² |
 | Open-world (96 classes) | 82.69 ± 1.99 | **77.13 ± 2.84** | 83.94 ± 2.09 | 74.25 ± 3.07 | **1.27 ± 0.20** |
 
 - Closed-world ROC-AUC (micro) 0.972 · Open-world monitored-vs-unmonitored detection ROC-AUC 0.988
 - TPR = monitored traces assigned to the **correct site**; FPR = unmonitored traces predicted as any monitored site
+- ¹ In the closed-world, TPR (macro recall) equals accuracy because every site has the same number of test traces.
+- ² FPR needs unmonitored traces, which do not exist in the closed-world setting.
 - Precision / F1 are macro averages over all classes
 
 **Feature improvement** (same Random Forest, only the features change; `results/feature_steps.json`):
