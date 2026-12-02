@@ -1,0 +1,9 @@
+# data (download separately, see datasets/README.md)
+datasets/*.pkl
+# generated caches and large prediction files
+main_project/cache/
+main_project/results/oof_proba*.npz
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/

@@ -1,0 +1,15 @@
+{
+  "head_pattern_share_mon": 0.9997894736842106,
+  "head_pattern_count_unmon": 1,
+  "best_position_rule": {
+    "index": 7,
+    "accuracy": 0.9998965517241379
+  },
+  "head_time_median_mon": 1.4600000381469727,
+  "head_time_median_unmon": 3.0899999141693115,
+  "head_time_auc": 0.8656751736842105,
+  "first_gap_auc": 0.7958527105263158,
+  "other_gaps_auc_median": 0.5201058394736843,
+  "binary_auc_gaps_50": 0.9876004605263159,
+  "binary_auc_gaps_49_used": 0.971046
+}
